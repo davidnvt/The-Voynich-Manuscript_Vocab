@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Vocab Booster • Mysteries &amp; Manuscripts</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --navy:#14324d; --blue:#1f6392; --blue-soft:#e8f1f8; --amber:#f5a524; --amber-soft:#fff5dc;
+  --green:#15803d; --green-soft:#e6f5eb; --red:#c2410c; --red-soft:#fdebe2;
+  --line:#dde6ee; --text:#1b2b3a; --muted:#5f7385; --bg:#f4f7fb; --stick:110px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; background:var(--bg); color:var(--text); font-size:17px; line-height:1.55; }
+
+/* Header + tabs */
+.top { position:sticky; top:0; z-index:100; background:var(--navy); color:#fff; box-shadow:0 2px 12px rgba(0,0,0,.15); }
+.top-inner { max-width:1100px; margin:0 auto; padding:12px 20px 6px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-logo { width:42px; height:42px; border-radius:12px; background:var(--amber); color:var(--navy); display:flex; align-items:center; justify-content:center; font-size:1.25rem; }
+.brand-title { font-weight:800; letter-spacing:.05em; font-size:1.08rem; }
+.brand-sub { font-size:.8rem; opacity:.75; }
+.fb-link { color:var(--navy); background:var(--amber); padding:7px 16px; border-radius:999px; text-decoration:none; font-weight:600; font-size:.88rem; }
+.fb-link:hover { filter:brightness(1.05); }
+.tabs { max-width:1100px; margin:0 auto; padding:0 12px; display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+.tabs::-webkit-scrollbar { display:none; }
+.tab { flex:0 0 auto; background:none; border:none; color:rgba(255,255,255,.68); padding:10px 14px; font:inherit; font-size:.92rem; font-weight:600; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; }
+.tab:hover { color:#fff; }
+.tab.active { color:#fff; border-bottom-color:var(--amber); }
+.tab i { margin-right:6px; }
+
+main { max-width:1100px; margin:0 auto; padding:26px 20px 90px; }
+.pane { display:none; }
+.pane.active { display:block; animation:fade .2s ease; }
+@keyframes fade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+
+.pane-head { display:flex; justify-content:space-between; align-items:flex-end; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+.pane-title { font-size:1.45rem; font-weight:800; color:var(--navy); }
+.pane-desc { color:var(--muted); font-size:.93rem; max-width:640px; }
+.actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.score { font-weight:700; background:var(--blue-soft); color:var(--blue); padding:7px 14px; border-radius:999px; font-size:.9rem; }
+.btn { font:inherit; font-size:.9rem; font-weight:600; border-radius:999px; padding:8px 18px; cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--blue); }
+.btn:hover { background:var(--blue-soft); }
+.btn.primary { background:var(--blue); color:#fff; border-color:var(--blue); }
+.btn.primary:hover { background:#174f76; }
+.btn:disabled { opacity:.45; cursor:not-allowed; }
+.pos { display:inline-block; font-size:.72rem; font-weight:700; background:var(--amber-soft); color:#94570a; padding:1px 9px; border-radius:20px; vertical-align:middle; }
+
+/* Learn */
+.search { width:100%; max-width:360px; padding:9px 16px; border-radius:999px; border:1px solid var(--line); font:inherit; font-size:.95rem; outline:none; background:#fff; }
+.search:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(31,99,146,.12); }
+.vocab-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(440px, 1fr)); gap:16px; }
+@media (max-width:560px) { .vocab-grid { grid-template-columns:1fr; } }
+.card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px; }
+.vc-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding-bottom:10px; margin-bottom:10px; border-bottom:1px solid var(--line); }
+.vc-num { color:var(--muted); font-weight:700; font-size:.85rem; }
+.vc-word { font-size:1.45rem; font-weight:800; color:var(--navy); }
+.vc-ipa { color:var(--blue); }
+.say { background:var(--blue-soft); border:none; border-radius:50%; width:32px; height:32px; cursor:pointer; color:var(--blue); margin-left:auto; }
+.say:hover { background:var(--amber); color:var(--navy); }
+.say.small { width:24px; height:24px; font-size:.7rem; margin-left:4px; vertical-align:middle; }
+.vc-vi { font-weight:700; color:#a24d07; }
+.vc-def { color:var(--muted); font-size:.95rem; margin-bottom:6px; }
+.vc-label { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:12px 0 5px; }
+.vc-usage { padding-left:18px; font-size:.95rem; }
+.vc-usage li { margin-bottom:3px; }
+.vc-ex { border-left:3px solid var(--blue-soft); padding:2px 0 2px 12px; margin-bottom:8px; font-size:.95rem; }
+.vc-ex-vi { color:var(--muted); font-style:italic; font-size:.9rem; }
+.vc-syn { margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:.85rem; }
+.vc-syn span { background:var(--green-soft); color:var(--green); padding:2px 10px; border-radius:20px; }
+.vc-note { margin-top:10px; background:var(--amber-soft); border-radius:10px; padding:8px 12px; font-size:.88rem; }
+
+/* MCQ */
+.q-list { display:flex; flex-direction:column; gap:14px; }
+.q { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px; }
+.q-text { font-weight:600; margin-bottom:12px; font-size:1.05rem; }
+.q-num { color:var(--blue); font-weight:800; margin-right:6px; }
+.opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media (max-width:680px) { .opts { grid-template-columns:1fr; } }
+.opt { display:flex; gap:10px; align-items:flex-start; text-align:left; font:inherit; font-size:.95rem; background:#f8fafc; border:1.5px solid var(--line); border-radius:12px; padding:10px 14px; cursor:pointer; color:var(--text); }
+.opt:hover { border-color:var(--blue); background:var(--blue-soft); }
+.opt .key { flex:0 0 26px; height:26px; border-radius:50%; background:#fff; border:1px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:700; color:var(--muted); }
+.q.done .opt { cursor:default; }
+.q.done .opt:hover { border-color:var(--line); background:#f8fafc; }
+.q.done .opt:not(.right):not(.wrong) { opacity:.55; }
+.opt.right, .q.done .opt.right:hover { border-color:var(--green); background:var(--green-soft); }
+.opt.right .key { background:var(--green); color:#fff; border-color:var(--green); }
+.opt.wrong, .q.done .opt.wrong:hover { border-color:var(--red); background:var(--red-soft); }
+.opt.wrong .key { background:var(--red); color:#fff; border-color:var(--red); }
+.fb { margin-top:12px; padding:10px 14px; border-radius:12px; font-size:.9rem; line-height:1.65; }
+.fb.ok { background:var(--green-soft); }
+.fb.no { background:var(--red-soft); }
+.gap { display:inline-block; min-width:90px; border-bottom:2px solid #9fb6c8; text-align:center; }
+.gap.filled { color:var(--green); font-weight:700; border-bottom-color:var(--green); min-width:0; padding:0 4px; }
+
+/* Fill-in (word bank + inline slots) */
+.bank { position:sticky; top:var(--stick); z-index:50; background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 16px; margin-bottom:18px; box-shadow:0 8px 18px rgba(20,50,77,.08); }
+.bank-label { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin-bottom:8px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { font:inherit; font-size:.95rem; font-weight:600; background:var(--blue); color:#fff; border:none; border-radius:10px; padding:6px 14px; cursor:grab; user-select:none; touch-action:none; box-shadow:0 2px 0 #134a70; }
+.chip:hover { background:#174f76; }
+.chip.used { background:#eef1f4; color:#aab4be; text-decoration:line-through; cursor:default; box-shadow:none; }
+.chip.dragging, .slot.dragging { opacity:.35; }
+.ghost { position:fixed; left:0; top:0; z-index:1000; pointer-events:none; background:var(--amber); color:var(--navy); font-weight:700; font-size:1rem; padding:7px 16px; border-radius:10px; box-shadow:0 12px 26px rgba(0,0,0,.28); white-space:nowrap; }
+body.is-dragging, body.is-dragging * { cursor:grabbing !important; user-select:none; }
+.items { display:flex; flex-direction:column; gap:10px; }
+.item { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; }
+.item-line { display:flex; gap:12px; align-items:baseline; }
+.item-num { flex:0 0 28px; height:28px; border-radius:50%; background:var(--blue-soft); color:var(--blue); font-weight:700; font-size:.85rem; display:inline-flex; align-items:center; justify-content:center; }
+.item-body { line-height:2; }
+.slot { font:inherit; font-weight:700; display:inline-block; min-width:130px; padding:0 12px; margin:0 3px; border:none; border-bottom:2px dashed #9fb6c8; background:#f5f8fb; border-radius:6px 6px 0 0; color:var(--blue); cursor:pointer; text-align:center; line-height:1.8; }
+.slot.empty { color:#a9bccb; font-weight:500; }
+.slot:not(.empty) { cursor:grab; touch-action:none; }
+.slot.over { background:var(--amber-soft); border-bottom:2px solid var(--amber); transform:scale(1.06); }
+.slot.pop { animation:pop .25s; }
+@keyframes pop { 50% { transform:scale(1.1); } }
+.checked .slot { cursor:default; }
+.slot.right { background:var(--green-soft); border-bottom:2px solid var(--green); color:var(--green); cursor:default; }
+.slot.wrong { background:var(--red-soft); border-bottom:2px solid var(--red); color:var(--red); cursor:default; text-decoration:line-through; }
+.fix { color:var(--green); font-weight:700; margin-right:4px; }
+.def { color:var(--text); }
+.expl { margin-top:8px; margin-left:40px; padding:8px 12px; border-radius:10px; background:#f8fafc; font-size:.87rem; color:var(--muted); line-height:1.6; }
+.result { display:none; margin-top:18px; padding:14px 18px; border-radius:14px; font-weight:600; }
+.result.good { background:var(--green-soft); color:var(--green); }
+.result.mid { background:var(--amber-soft); color:#8a520a; }
+@media (max-width:560px) { .expl { margin-left:0; } .slot { min-width:100px; } .chip { font-size:.88rem; padding:5px 11px; } .bank { padding:10px 12px; } .top-inner { padding:10px 14px 4px; } .fb-link { padding:5px 12px; font-size:.8rem; } .brand-logo { width:34px; height:34px; font-size:1rem; } main { padding:18px 12px 80px; } .pane-title { font-size:1.2rem; } }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="brand-logo"><i class="fas fa-bolt"></i></div>
+      <div><div class="brand-title">IELTS VOCAB BOOSTER</div><div class="brand-sub">Unit: Mysteries &amp; Manuscripts · 38 từ vựng</div></div>
+    </div>
+    <a class="fb-link" href="https://www.facebook.com/nvtielts/" target="_blank"><i class="fab fa-facebook-f"></i> Nguyễn Văn Thắng</a>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-tab="learn"><i class="fas fa-book-open"></i>Học từ</button>
+    <button class="tab" data-tab="mcqDef"><i class="fas fa-list-check"></i>Chọn nghĩa</button>
+    <button class="tab" data-tab="mcqFill"><i class="fas fa-spell-check"></i>Chọn từ</button>
+    <button class="tab" data-tab="matching"><i class="fas fa-link"></i>Nối nghĩa</button>
+    <button class="tab" data-tab="comp1"><i class="fas fa-pen"></i>Điền từ 1</button>
+    <button class="tab" data-tab="comp2"><i class="fas fa-pen"></i>Điền từ 2</button>
+    <button class="tab" data-tab="comp3"><i class="fas fa-pen"></i>Điền từ 3</button>
+    <button class="tab" data-tab="comp4"><i class="fas fa-pen"></i>Điền từ 4</button>
+  </nav>
+</div>
+
+<main id="main"></main>
+
+<script>
+// ======================== DATA ========================
+const W = [
+  { w: "manuscript", pos: "n", ipa: "/ˈmænjuskrɪpt/", vi: "bản viết tay, bản thảo",
+    def: "a book or document written by hand, especially before printing was invented; or an author's original text before it is printed",
+    usage: ["<b>an ancient / mediaeval manuscript</b> – bản viết tay cổ / thời Trung Cổ", "<b>an illuminated manuscript</b> – bản viết tay có tranh minh họa trang trí", "<b>submit a manuscript</b> – nộp bản thảo (cho nhà xuất bản)"],
+    ex: [ { en: "The Voynich manuscript is written in an unknown language.", vi: "Bản thảo Voynich được viết bằng một ngôn ngữ chưa ai biết." },
+          { en: "She sent the manuscript of her first novel to five publishers.", vi: "Cô ấy gửi bản thảo cuốn tiểu thuyết đầu tay cho năm nhà xuất bản." } ],
+    syn: ["handwritten document", "script", "draft"],
+    note: "Gốc Latin: <i>manu</i> (bằng tay) + <i>scriptus</i> (được viết). Viết tắt: MS, số nhiều MSS." },
+
+  { w: "controversial", pos: "adj", ipa: "/ˌkɒntrəˈvɜːʃl/", vi: "gây tranh cãi",
+    def: "causing a lot of public disagreement or argument",
+    usage: ["<b>a controversial issue / topic / decision</b> – vấn đề / chủ đề / quyết định gây tranh cãi", "<b>highly controversial</b> – gây tranh cãi gay gắt", "<b>controversial among sb</b> – gây tranh cãi trong giới..."],
+    ex: [ { en: "Animal testing remains a highly controversial issue.", vi: "Thử nghiệm trên động vật vẫn là một vấn đề gây tranh cãi gay gắt." },
+          { en: "The film's ending was controversial among critics.", vi: "Cái kết của bộ phim gây tranh cãi trong giới phê bình." } ],
+    syn: ["contentious", "disputed", "debatable"],
+    note: "<b>controversial</b> (adj) – <b>controversy</b> (n). Cụm mở bài Task 2 quen thuộc: <i>a controversial issue</i>." },
+
+  { w: "controversy", pos: "n", ipa: "/ˈkɒntrəvɜːsi/", vi: "sự tranh cãi, cuộc tranh luận",
+    def: "a lot of public disagreement or argument about something",
+    usage: ["<b>cause / spark controversy</b> – gây ra tranh cãi", "<b>controversy over / surrounding sth</b> – tranh cãi xoay quanh...", "<b>a subject of controversy</b> – chủ đề gây tranh cãi"],
+    ex: [ { en: "The new law sparked fierce controversy.", vi: "Đạo luật mới đã gây ra tranh cãi dữ dội." },
+          { en: "There has been much controversy surrounding the origins of the manuscript.", vi: "Đã có rất nhiều tranh cãi xoay quanh nguồn gốc của bản thảo." } ],
+    syn: ["dispute", "debate", "disagreement"],
+    note: "Anh-Anh có hai cách nhấn: /ˈkɒntrəvɜːsi/ hoặc /kənˈtrɒvəsi/." },
+
+  { w: "possession", pos: "n", ipa: "/pəˈzeʃn/", vi: "sự sở hữu, quyền sở hữu; (số nhiều) tài sản, đồ đạc",
+    def: "the state of having or owning something; (possessions) the things that you own",
+    usage: ["<b>in sb's possession / in possession of sth</b> – thuộc sở hữu của ai / đang sở hữu", "<b>come into sb's possession</b> – về tay ai", "<b>personal possessions</b> – đồ đạc cá nhân"],
+    ex: [ { en: "The manuscript came into the possession of a Polish book dealer in 1912.", vi: "Bản thảo về tay một người buôn sách gốc Ba Lan vào năm 1912." },
+          { en: "Thieves stole most of her valuable possessions.", vi: "Kẻ trộm đã lấy gần hết đồ đạc có giá trị của cô ấy." } ],
+    syn: ["ownership", "belongings", "property"],
+    note: "Động từ: <b>possess</b>. Lưu ý chính tả: 2 cặp <b>ss</b> – po<b>ss</b>e<b>ss</b>ion." },
+
+  { w: "possess", pos: "v", ipa: "/pəˈzes/", vi: "sở hữu, có (phẩm chất, khả năng)",
+    def: "to have or own something; or to have a particular quality or ability",
+    usage: ["<b>possess skills / qualities / knowledge</b> – có kỹ năng / phẩm chất / kiến thức", "<b>possess evidence</b> – nắm giữ bằng chứng", "Trang trọng hơn <b>have</b> / <b>own</b>"],
+    ex: [ { en: "Very few people possess the skills to read ancient scripts.", vi: "Rất ít người có kỹ năng đọc chữ viết cổ." },
+          { en: "The museum possesses one of the largest map collections in Europe.", vi: "Bảo tàng sở hữu một trong những bộ sưu tập bản đồ lớn nhất châu Âu." } ],
+    syn: ["own", "have", "hold"],
+    note: "Không dùng ở thì tiếp diễn. Tính từ: <b>possessive</b> (thích chiếm hữu)." },
+
+  { w: "esoteric", pos: "adj", ipa: "/ˌesəˈterɪk/", vi: "bí truyền, thâm sâu, chỉ số ít người hiểu",
+    def: "understood or enjoyed by only a small number of people with special knowledge",
+    usage: ["<b>esoteric knowledge / language</b> – kiến thức / ngôn ngữ bí truyền", "<b>an esoteric subject / hobby</b> – chủ đề / sở thích kén người", "<b>too esoteric for sb</b> – quá khó hiểu với ai"],
+    ex: [ { en: "Some believe the manuscript contains esoteric knowledge about medicine.", vi: "Một số người tin rằng bản thảo chứa đựng kiến thức y học bí truyền." },
+          { en: "The lecture was too esoteric for most of the audience.", vi: "Bài giảng quá thâm sâu với phần lớn khán giả." } ],
+    syn: ["obscure", "arcane", "abstruse"],
+    note: "Trái nghĩa: <b>mainstream</b>, <b>accessible</b> (dễ tiếp cận)." },
+
+  { w: "amateur", pos: "n", ipa: "/ˈæmətə(r)/", vi: "người nghiệp dư, tay ngang",
+    def: "a person who does an activity for pleasure, not as a job; or someone who is not very skilled",
+    usage: ["<b>amateurs and professionals</b> – dân nghiệp dư và chuyên nghiệp", "<b>a keen / talented amateur</b> – người nghiệp dư nhiệt tình / có tài", "Dùng như tính từ: <b>an amateur photographer</b>"],
+    ex: [ { en: "Many amateurs have tried to decode the manuscript, without success.", vi: "Nhiều người nghiệp dư đã thử giải mã bản thảo nhưng không thành công." },
+          { en: "The tournament is open to both amateurs and professionals.", vi: "Giải đấu mở cửa cho cả người nghiệp dư lẫn chuyên nghiệp." } ],
+    syn: ["non-professional", "hobbyist", "layman"],
+    note: "Trái nghĩa: <b>professional</b> / <b>expert</b>. Tính từ <b>amateurish</b> = vụng về, thiếu chuyên nghiệp." },
+
+  { w: "determined", pos: "adj", ipa: "/dɪˈtɜːmɪnd/", vi: "quyết tâm, kiên quyết",
+    def: "having firmly decided to do something and not letting anything stop you",
+    usage: ["<b>determined to do sth</b> – quyết tâm làm gì", "<b>a determined effort</b> – nỗ lực quyết liệt", "<b>more determined than ever</b> – quyết tâm hơn bao giờ hết"],
+    ex: [ { en: "She was determined to get a band 7 in IELTS.", vi: "Cô ấy quyết tâm đạt band 7 IELTS." },
+          { en: "Despite many failures, the researchers remained determined to crack the code.", vi: "Dù thất bại nhiều lần, các nhà nghiên cứu vẫn quyết tâm giải mã." } ],
+    syn: ["resolute", "committed", "persistent"],
+    note: "Danh từ: <b>determination</b>. Động từ <b>determine</b> = xác định, quyết định." },
+
+  { w: "mystery", pos: "n", ipa: "/ˈmɪstri/", vi: "điều bí ẩn",
+    def: "something that is difficult or impossible to understand or explain",
+    usage: ["<b>remain a mystery</b> – vẫn là điều bí ẩn", "<b>solve a mystery</b> – giải đáp bí ẩn", "<b>shrouded in mystery</b> – bao phủ trong bí ẩn"],
+    ex: [ { en: "The author of the manuscript remains a mystery.", vi: "Tác giả của bản thảo vẫn là một bí ẩn." },
+          { en: "How the pyramids were built is still something of a mystery.", vi: "Kim tự tháp được xây dựng thế nào vẫn còn khá bí ẩn." } ],
+    syn: ["enigma", "puzzle", "riddle"],
+    note: "<b>mystery</b> (n) – <b>mysterious</b> (adj). Cụm: <i>It's a mystery (to me) why...</i>" },
+
+  { w: "mysterious", pos: "adj", ipa: "/mɪˈstɪəriəs/", vi: "bí ẩn, khó hiểu",
+    def: "difficult to understand, explain or identify",
+    usage: ["<b>a mysterious figure / stranger</b> – nhân vật / người lạ bí ẩn", "<b>in mysterious circumstances</b> – trong hoàn cảnh bí ẩn", "<b>be mysterious about sth</b> – úp mở về điều gì"],
+    ex: [ { en: "The manuscript is full of mysterious drawings of unknown plants.", vi: "Bản thảo đầy những hình vẽ bí ẩn về các loài cây không ai biết." },
+          { en: "He disappeared in mysterious circumstances.", vi: "Anh ta biến mất trong hoàn cảnh bí ẩn." } ],
+    syn: ["puzzling", "baffling", "enigmatic"],
+    note: "Trạng từ: <b>mysteriously</b>." },
+
+  { w: "secondhand", pos: "adj", ipa: "/ˌsekəndˈhænd/", vi: "gián tiếp (thông tin); cũ, đã qua sử dụng (đồ vật)",
+    def: "(of information) heard from other people, not experienced yourself; (of goods) owned by someone else before",
+    usage: ["<b>secondhand information / accounts</b> – thông tin / lời kể gián tiếp", "<b>secondhand books / clothes</b> – sách / quần áo cũ", "<b>secondhand smoke</b> – khói thuốc thụ động"],
+    ex: [ { en: "Most of what we know about its early history comes from secondhand accounts.", vi: "Phần lớn những gì ta biết về lịch sử ban đầu của nó đến từ các lời kể gián tiếp." },
+          { en: "He bought a secondhand car to save money.", vi: "Anh ấy mua một chiếc ô tô cũ để tiết kiệm tiền." } ],
+    syn: ["indirect", "used", "pre-owned"],
+    note: "Viết <b>secondhand</b> hoặc <b>second-hand</b>. Trái nghĩa: <b>firsthand</b> (trực tiếp)." },
+
+  { w: "weird", pos: "adj", ipa: "/wɪəd/", vi: "kỳ lạ, kỳ quặc (thân mật)",
+    def: "very strange and unusual (informal)",
+    usage: ["<b>a weird feeling / noise</b> – cảm giác / tiếng động kỳ lạ", "<b>It's weird that...</b> – thật lạ là...", "<b>weird and wonderful</b> – kỳ lạ mà thú vị"],
+    ex: [ { en: "There was a weird noise coming from the attic.", vi: "Có một tiếng động kỳ lạ phát ra từ gác mái." },
+          { en: "It's weird that nobody has been able to read a single word of it.", vi: "Thật lạ là chưa ai đọc được dù chỉ một từ trong đó." } ],
+    syn: ["strange", "odd", "peculiar"],
+    note: "Từ thân mật – hợp với Speaking; trong Writing nên dùng <b>unusual</b>, <b>peculiar</b>. Chính tả: w<b>ei</b>rd (không phải wierd)." },
+
+  { w: "bizarre", pos: "adj", ipa: "/bɪˈzɑː(r)/", vi: "kỳ quái, kỳ dị",
+    def: "extremely strange and difficult to explain, often surprising",
+    usage: ["<b>bizarre behaviour</b> – hành vi kỳ quái", "<b>a bizarre situation / story</b> – tình huống / câu chuyện kỳ dị", "<b>in a bizarre twist</b> – trong một diễn biến kỳ lạ"],
+    ex: [ { en: "The manuscript contains bizarre illustrations of women bathing in green liquid.", vi: "Bản thảo có những hình minh họa kỳ quái về phụ nữ tắm trong chất lỏng màu xanh." },
+          { en: "In a bizarre twist, the thief returned the painting the next day.", vi: "Trong một diễn biến kỳ lạ, tên trộm trả lại bức tranh vào ngày hôm sau." } ],
+    syn: ["outlandish", "peculiar", "freakish"],
+    note: "Mạnh hơn <i>strange</i>, trang trọng hơn <i>weird</i>. Đọc giống <b>bazaar</b> (khu chợ)." },
+
+  { w: "accompany", pos: "v", ipa: "/əˈkʌmpəni/", vi: "đi cùng, đi kèm; đệm nhạc",
+    def: "to go somewhere with someone; to happen or exist together with something; to play music for a singer",
+    usage: ["<b>accompany sb to a place</b> – đi cùng ai đến đâu", "<b>be accompanied by sth</b> – đi kèm với cái gì", "<b>accompany sb on the piano</b> – đệm đàn piano cho ai"],
+    ex: [ { en: "Each drawing in the manuscript is accompanied by several lines of text.", vi: "Mỗi hình vẽ trong bản thảo đều đi kèm vài dòng chữ." },
+          { en: "Children under 12 must be accompanied by an adult.", vi: "Trẻ em dưới 12 tuổi phải có người lớn đi cùng." } ],
+    syn: ["go with", "escort", "come with"],
+    note: "Thường dùng bị động: <b>be accompanied by</b>. Danh từ: <b>accompaniment</b>." },
+
+  { w: "microscope", pos: "n", ipa: "/ˈmaɪkrəskəʊp/", vi: "kính hiển vi",
+    def: "an instrument that makes very small objects look much larger",
+    usage: ["<b>under a / the microscope</b> – dưới kính hiển vi", "<b>examine sth through a microscope</b> – quan sát qua kính hiển vi", "<b>electron microscope</b> – kính hiển vi điện tử"],
+    ex: [ { en: "Under the microscope, the ink showed traces of iron.", vi: "Dưới kính hiển vi, mực cho thấy dấu vết của sắt." },
+          { en: "Bacteria are too small to see without a microscope.", vi: "Vi khuẩn quá nhỏ để nhìn thấy nếu không có kính hiển vi." } ],
+    syn: ["magnifier", "magnifying glass", "lens"],
+    note: "Thành ngữ: <i>under the microscope</i> = bị soi xét kỹ lưỡng. Tính từ: <b>microscopic</b> (cực nhỏ)." },
+
+  { w: "mediaeval", pos: "adj", ipa: "/ˌmediˈiːvl/", vi: "thuộc thời Trung Cổ",
+    def: "connected with the Middle Ages (about AD 1000 to 1450)",
+    usage: ["<b>mediaeval times / Europe</b> – thời / châu Âu Trung Cổ", "<b>a mediaeval castle / manuscript</b> – lâu đài / bản thảo thời Trung Cổ", "<b>mediaeval history</b> – lịch sử Trung Cổ"],
+    ex: [ { en: "Tests show the manuscript is mediaeval, dating from the early 15th century.", vi: "Kiểm nghiệm cho thấy bản thảo có từ thời Trung Cổ, khoảng đầu thế kỷ 15." },
+          { en: "The town is still surrounded by its mediaeval walls.", vi: "Thị trấn vẫn được bao quanh bởi những bức tường thời Trung Cổ." } ],
+    syn: ["of the Middle Ages", "feudal", "Gothic"],
+    note: "Cách viết phổ biến hơn hiện nay: <b>medieval</b> (cả Anh lẫn Mỹ); <b>mediaeval</b> là cách viết cũ của Anh." },
+
+  { w: "monk", pos: "n", ipa: "/mʌŋk/", vi: "tu sĩ, thầy tu, nhà sư",
+    def: "a member of a religious community of men who live together, usually in a monastery",
+    usage: ["<b>a Buddhist / Christian monk</b> – nhà sư / tu sĩ Cơ Đốc", "<b>become a monk</b> – đi tu", "<b>monks in a monastery</b> – tu sĩ trong tu viện"],
+    ex: [ { en: "In mediaeval Europe, monks copied books by hand.", vi: "Ở châu Âu thời Trung Cổ, các tu sĩ chép sách bằng tay." },
+          { en: "Buddhist monks walk through the town every morning.", vi: "Các nhà sư đi qua thị trấn mỗi buổi sáng." } ],
+    syn: ["friar", "brother", "monastic"],
+    note: "Nữ tu: <b>nun</b>. Tu viện: <b>monastery</b>." },
+
+  { w: "cell", pos: "n", ipa: "/sel/", vi: "tế bào; phòng giam",
+    def: "the smallest unit of a living thing; or a small room in a prison",
+    usage: ["<b>blood / brain / cancer cells</b> – tế bào máu / não / ung thư", "<b>cell division</b> – sự phân chia tế bào", "<b>a prison cell</b> – phòng giam"],
+    ex: [ { en: "The human body contains trillions of cells.", vi: "Cơ thể người chứa hàng nghìn tỷ tế bào." },
+          { en: "Red blood cells carry oxygen around the body.", vi: "Hồng cầu vận chuyển oxy đi khắp cơ thể." } ],
+    syn: ["unit", "corpuscle", "chamber"],
+    note: "Danh từ đếm được: <b>cells</b>. Tính từ: <b>cellular</b>." },
+
+  { w: "sensation", pos: "n", ipa: "/senˈseɪʃn/", vi: "cảm giác; sự gây xôn xao, chấn động",
+    def: "a physical feeling; or great excitement or interest caused by something",
+    usage: ["<b>cause / create a sensation</b> – gây chấn động", "<b>an overnight sensation</b> – hiện tượng nổi tiếng sau một đêm", "<b>a burning / tingling sensation</b> – cảm giác bỏng rát / tê ran"],
+    ex: [ { en: "The discovery of the manuscript caused a sensation among scholars.", vi: "Việc phát hiện ra bản thảo đã gây chấn động giới học giả." },
+          { en: "I had a strange tingling sensation in my fingers.", vi: "Tôi có cảm giác tê ran kỳ lạ ở các ngón tay." } ],
+    syn: ["feeling", "stir", "commotion"],
+    note: "Tính từ: <b>sensational</b> (gây chấn động; tuyệt vời)." },
+
+  { w: "interpretation", pos: "n", ipa: "/ɪnˌtɜːprɪˈteɪʃn/", vi: "sự giải thích, cách hiểu, sự diễn giải",
+    def: "an explanation or opinion of what something means",
+    usage: ["<b>interpretation of sth</b> – cách hiểu về điều gì", "<b>open to interpretation</b> – có thể hiểu theo nhiều cách", "<b>a different / possible interpretation</b> – một cách hiểu khác / khả dĩ"],
+    ex: [ { en: "Each researcher has offered a different interpretation of the symbols.", vi: "Mỗi nhà nghiên cứu lại đưa ra một cách hiểu khác về các ký hiệu." },
+          { en: "The meaning of the poem is open to interpretation.", vi: "Ý nghĩa của bài thơ có thể hiểu theo nhiều cách." } ],
+    syn: ["explanation", "reading", "understanding"],
+    note: "Động từ: <b>interpret</b>. Người phiên dịch (nói): <b>interpreter</b>." },
+
+  { w: "assemble", pos: "v", ipa: "/əˈsembl/", vi: "tập hợp, thu thập; lắp ráp",
+    def: "to come or bring together in one place; to fit the parts of something together",
+    usage: ["<b>assemble a team / collection / evidence</b> – tập hợp đội / bộ sưu tập / bằng chứng", "<b>assemble furniture</b> – lắp ráp đồ nội thất", "<b>students assemble in the hall</b> – học sinh tập trung ở hội trường"],
+    ex: [ { en: "The professor assembled a team of experts to study the manuscript.", vi: "Giáo sư tập hợp một nhóm chuyên gia để nghiên cứu bản thảo." },
+          { en: "The furniture is easy to assemble.", vi: "Món đồ nội thất này dễ lắp ráp." } ],
+    syn: ["gather", "collect", "put together"],
+    note: "Danh từ: <b>assembly</b> (sự tập hợp; buổi chào cờ; dây chuyền lắp ráp)." },
+
+  { w: "underlying", pos: "adj", ipa: "/ˌʌndəˈlaɪɪŋ/", vi: "cơ bản, tiềm ẩn, nằm bên dưới",
+    def: "real and important but not obvious; forming the basis of something",
+    usage: ["<b>the underlying cause / reason</b> – nguyên nhân sâu xa", "<b>an underlying problem</b> – vấn đề tiềm ẩn", "<b>an underlying pattern / structure</b> – quy luật / cấu trúc nền tảng"],
+    ex: [ { en: "Researchers looked for an underlying pattern in the text.", vi: "Các nhà nghiên cứu tìm kiếm một quy luật nền tảng trong văn bản." },
+          { en: "Poverty is often the underlying cause of crime.", vi: "Nghèo đói thường là nguyên nhân sâu xa của tội phạm." } ],
+    syn: ["fundamental", "basic", "root"],
+    note: "Collocation hay cho Task 2: <i>address the underlying causes of the problem</i>." },
+
+  { w: "precise", pos: "adj", ipa: "/prɪˈsaɪs/", vi: "chính xác, rõ ràng",
+    def: "exact, accurate and clear in every detail",
+    usage: ["<b>precise measurements / details</b> – số đo / chi tiết chính xác", "<b>to be precise</b> – nói chính xác là", "<b>at that precise moment</b> – đúng vào khoảnh khắc đó"],
+    ex: [ { en: "Nobody knows the precise date when the manuscript was written.", vi: "Không ai biết chính xác ngày bản thảo được viết." },
+          { en: "It happened at 7:42 a.m., to be precise.", vi: "Nói chính xác thì chuyện đó xảy ra lúc 7 giờ 42 sáng." } ],
+    syn: ["exact", "accurate", "specific"],
+    note: "Danh từ: <b>precision</b>; trạng từ: <b>precisely</b>." },
+
+  { w: "distinct", pos: "adj", ipa: "/dɪˈstɪŋkt/", vi: "riêng biệt, khác biệt; rõ rệt",
+    def: "clearly different or separate; easy to notice",
+    usage: ["<b>distinct from sth</b> – khác biệt với...", "<b>two distinct groups / types</b> – hai nhóm / loại riêng biệt", "<b>a distinct possibility</b> – khả năng rõ ràng"],
+    ex: [ { en: "Linguists identified two distinct 'languages' in the manuscript.", vi: "Các nhà ngôn ngữ học xác định được hai 'ngôn ngữ' riêng biệt trong bản thảo." },
+          { en: "Each region has its own distinct dialect.", vi: "Mỗi vùng có phương ngữ riêng biệt." } ],
+    syn: ["separate", "different", "clear"],
+    note: "Phân biệt: <b>distinct</b> (riêng biệt, rõ rệt) – <b>distinctive</b> (đặc trưng, dễ nhận ra)." },
+
+  { w: "conceal", pos: "v", ipa: "/kənˈsiːl/", vi: "che giấu, giấu giếm",
+    def: "to hide something or keep it secret",
+    usage: ["<b>conceal sth from sb</b> – giấu ai điều gì", "<b>conceal the truth / feelings / identity</b> – che giấu sự thật / cảm xúc / danh tính", "<b>a concealed camera</b> – camera giấu kín"],
+    ex: [ { en: "Perhaps the author used a code to conceal secret knowledge.", vi: "Có lẽ tác giả đã dùng mật mã để che giấu kiến thức bí mật." },
+          { en: "She tried to conceal her disappointment.", vi: "Cô ấy cố che giấu sự thất vọng." } ],
+    syn: ["hide", "cover up", "disguise"],
+    note: "Trang trọng hơn <b>hide</b>. Trái nghĩa: <b>reveal</b>. Danh từ: <b>concealment</b>." },
+
+  { w: "devise", pos: "v", ipa: "/dɪˈvaɪz/", vi: "nghĩ ra, đặt ra, sáng chế",
+    def: "to invent a new method, plan or system after careful thought",
+    usage: ["<b>devise a plan / method / system</b> – nghĩ ra kế hoạch / phương pháp / hệ thống", "<b>devise a way to do sth</b> – nghĩ ra cách làm gì", "<b>specially devised</b> – được thiết kế đặc biệt"],
+    ex: [ { en: "Scientists devised a computer program to analyse the text.", vi: "Các nhà khoa học đã viết ra một chương trình máy tính để phân tích văn bản." },
+          { en: "The government must devise a strategy to reduce traffic.", vi: "Chính phủ phải đưa ra chiến lược giảm ùn tắc giao thông." } ],
+    syn: ["invent", "design", "come up with"],
+    note: "Đừng nhầm: <b>devise</b> (v, âm /z/) – <b>device</b> (n, âm /s/, thiết bị)." },
+
+  { w: "hypothesis", pos: "n", ipa: "/haɪˈpɒθəsɪs/", vi: "giả thuyết",
+    def: "an idea or explanation based on a few known facts that has not yet been proved",
+    usage: ["<b>form / propose / test a hypothesis</b> – đưa ra / đề xuất / kiểm chứng giả thuyết", "<b>support / reject a hypothesis</b> – ủng hộ / bác bỏ giả thuyết", "<b>the hypothesis that...</b> – giả thuyết rằng..."],
+    ex: [ { en: "One hypothesis is that the manuscript is written in an extinct language.", vi: "Một giả thuyết cho rằng bản thảo được viết bằng một ngôn ngữ đã biến mất." },
+          { en: "Scientists carried out experiments to test their hypothesis.", vi: "Các nhà khoa học tiến hành thí nghiệm để kiểm chứng giả thuyết." } ],
+    syn: ["theory", "assumption", "proposition"],
+    note: "Số nhiều: <b>hypotheses</b> /haɪˈpɒθəsiːz/. Anh-Mỹ đọc /haɪˈpɑːθəsɪs/." },
+
+  { w: "suspect", pos: "v", ipa: "/səˈspekt/", vi: "ngờ rằng, nghi ngờ (ai đó)",
+    def: "to think that something is probably true; or to believe that someone may be guilty",
+    usage: ["<b>suspect that...</b> – ngờ rằng, cho rằng có lẽ...", "<b>suspect sb of (doing) sth</b> – nghi ai làm gì", "<b>be suspected of</b> – bị nghi là..."],
+    ex: [ { en: "Some experts suspect that the manuscript is a clever fake.", vi: "Một số chuyên gia ngờ rằng bản thảo là đồ giả tinh vi." },
+          { en: "Police suspect him of stealing the painting.", vi: "Cảnh sát nghi anh ta đã đánh cắp bức tranh." } ],
+    syn: ["suppose", "believe", "sense"],
+    note: "<b>suspect that X</b> = nghĩ X <i>có lẽ đúng</i>; <b>doubt that X</b> = nghĩ X <i>có lẽ không đúng</i>. Danh từ <b>suspect</b> /ˈsʌspekt/ = nghi phạm." },
+
+  { w: "uncover", pos: "v", ipa: "/ʌnˈkʌvə(r)/", vi: "phát hiện ra, khám phá ra (điều bị giấu kín); mở nắp",
+    def: "to discover something that was hidden or secret; or to remove a cover from something",
+    usage: ["<b>uncover the truth / evidence</b> – phát hiện sự thật / bằng chứng", "<b>uncover a secret / plot</b> – khám phá bí mật / âm mưu", "<b>uncover ancient remains</b> – khai quật di tích cổ"],
+    ex: [ { en: "Researchers hope to uncover the true meaning of the text.", vi: "Các nhà nghiên cứu hy vọng tìm ra ý nghĩa thật sự của văn bản." },
+          { en: "Journalists uncovered evidence of corruption.", vi: "Các nhà báo đã phát hiện bằng chứng tham nhũng." } ],
+    syn: ["discover", "reveal", "expose"],
+    note: "Gần nghĩa <b>reveal</b> (tiết lộ), nhưng <b>uncover</b> nhấn mạnh việc <i>tìm ra</i> sau quá trình tìm kiếm." },
+
+  { w: "clue", pos: "n", ipa: "/kluː/", vi: "manh mối, gợi ý",
+    def: "a piece of information that helps you solve a problem or mystery",
+    usage: ["<b>a clue to / about sth</b> – manh mối về...", "<b>look for / find clues</b> – tìm manh mối", "<b>not have a clue</b> – chẳng biết gì cả"],
+    ex: [ { en: "The plant drawings may offer a clue to the manuscript's origin.", vi: "Những hình vẽ cây cối có thể là manh mối về nguồn gốc bản thảo." },
+          { en: "Detectives searched the room for clues.", vi: "Các thám tử lục soát căn phòng để tìm manh mối." } ],
+    syn: ["hint", "lead", "sign"],
+    note: "Thân mật: <i>I haven't a clue</i> = tôi chịu, không biết." },
+
+  { w: "genuine", pos: "adj", ipa: "/ˈdʒenjuɪn/", vi: "thật, chính cống; chân thành",
+    def: "real and exactly what it seems to be, not false; or sincere",
+    usage: ["<b>a genuine document / painting</b> – tài liệu / bức tranh thật", "<b>genuine leather</b> – da thật", "<b>a genuine interest / concern</b> – sự quan tâm thật lòng"],
+    ex: [ { en: "Tests suggest the manuscript is genuine and not a modern forgery.", vi: "Kiểm nghiệm cho thấy bản thảo là thật chứ không phải đồ giả hiện đại." },
+          { en: "She showed a genuine interest in our work.", vi: "Cô ấy thật lòng quan tâm đến công việc của chúng tôi." } ],
+    syn: ["authentic", "real", "sincere"],
+    note: "Trái nghĩa: <b>fake</b>, <b>forged</b>, <b>counterfeit</b>." },
+
+  { w: "consistent", pos: "adj", ipa: "/kənˈsɪstənt/", vi: "nhất quán, kiên định, đều đặn",
+    def: "always behaving or happening in the same way; or in agreement with something",
+    usage: ["<b>consistent with sth</b> – phù hợp, khớp với...", "<b>a consistent pattern / approach</b> – quy luật / cách tiếp cận nhất quán", "<b>consistent effort</b> – nỗ lực đều đặn"],
+    ex: [ { en: "The words appear in a consistent pattern, which suggests a real language.", vi: "Các từ xuất hiện theo một quy luật nhất quán, gợi ý rằng đây là một ngôn ngữ thật." },
+          { en: "His story is not consistent with the evidence.", vi: "Lời khai của anh ta không khớp với bằng chứng." } ],
+    syn: ["constant", "steady", "compatible"],
+    note: "Trái nghĩa: <b>inconsistent</b>. Danh từ: <b>consistency</b>." },
+
+  { w: "hoax", pos: "n", ipa: "/həʊks/", vi: "trò lừa bịp, trò chơi khăm",
+    def: "a trick intended to make people believe something that is not true",
+    usage: ["<b>an elaborate hoax</b> – trò lừa bịp tinh vi", "<b>a bomb hoax</b> – báo bom giả", "<b>turn out to be a hoax</b> – hóa ra là trò lừa"],
+    ex: [ { en: "Some scholars believe the manuscript is an elaborate hoax.", vi: "Một số học giả tin rằng bản thảo là một trò lừa bịp tinh vi." },
+          { en: "The bomb threat turned out to be a hoax.", vi: "Lời đe dọa đánh bom hóa ra chỉ là trò đùa." } ],
+    syn: ["trick", "fraud", "prank"],
+    note: "Cũng là động từ: <b>hoax sb</b> = lừa ai." },
+
+  { w: "decipherable", pos: "adj", ipa: "/dɪˈsaɪfrəbl/", vi: "có thể giải mã, có thể đọc được",
+    def: "possible to read or understand, even though it is difficult",
+    usage: ["<b>barely / hardly decipherable</b> – gần như không đọc được", "<b>decipherable text / handwriting</b> – văn bản / chữ viết đọc được", "<b>easily decipherable</b> – dễ giải mã"],
+    ex: [ { en: "Much of the old letter is no longer decipherable.", vi: "Phần lớn lá thư cũ không còn đọc được nữa." },
+          { en: "If the text were decipherable, it might reveal mediaeval medical secrets.", vi: "Nếu văn bản giải mã được, nó có thể tiết lộ bí mật y học thời Trung Cổ." } ],
+    syn: ["readable", "legible", "understandable"],
+    note: "Động từ: <b>decipher</b> (giải mã). Trái nghĩa: <b>indecipherable</b>." },
+
+  { w: "derive", pos: "v", ipa: "/dɪˈraɪv/", vi: "bắt nguồn từ; nhận được, có được từ",
+    def: "to get something from something else; or to come from a particular source",
+    usage: ["<b>derive pleasure / benefit from sth</b> – có được niềm vui / lợi ích từ...", "<b>be derived from</b> – bắt nguồn từ", "<b>derive from</b> – xuất phát từ"],
+    ex: [ { en: "Many English words are derived from Latin.", vi: "Nhiều từ tiếng Anh có nguồn gốc từ tiếng Latin." },
+          { en: "People derive great pleasure from solving puzzles.", vi: "Người ta cảm thấy rất thích thú khi giải câu đố." } ],
+    syn: ["obtain", "originate", "stem"],
+    note: "Rất hay gặp trong IELTS Reading: <i>X is derived from Y</i>. Danh từ: <b>derivation</b>." },
+
+  { w: "intellectual", pos: "adj", ipa: "/ˌɪntəˈlektʃuəl/", vi: "thuộc trí tuệ, trí óc",
+    def: "connected with the ability to think and understand ideas at a high level",
+    usage: ["<b>an intellectual challenge</b> – thử thách trí tuệ", "<b>intellectual ability / development</b> – năng lực / sự phát triển trí tuệ", "<b>intellectual property</b> – sở hữu trí tuệ"],
+    ex: [ { en: "Cracking the code has become a great intellectual challenge.", vi: "Giải mã văn bản đã trở thành một thử thách trí tuệ lớn." },
+          { en: "Reading helps children's intellectual development.", vi: "Đọc sách giúp trẻ phát triển trí tuệ." } ],
+    syn: ["mental", "cerebral", "academic"],
+    note: "Cũng là danh từ: <b>an intellectual</b> = người trí thức." },
+
+  { w: "flaw", pos: "n", ipa: "/flɔː/", vi: "khuyết điểm, sai sót, chỗ hỏng",
+    def: "a mistake or weakness that makes something less effective or not perfect",
+    usage: ["<b>a flaw in sth</b> – lỗi / điểm yếu trong...", "<b>a fatal / major flaw</b> – sai sót chết người / nghiêm trọng", "<b>a character flaw</b> – khuyết điểm tính cách"],
+    ex: [ { en: "Critics pointed out a serious flaw in his theory.", vi: "Các nhà phê bình chỉ ra một sai sót nghiêm trọng trong lý thuyết của ông." },
+          { en: "The diamond has a tiny flaw.", vi: "Viên kim cương có một vết khuyết rất nhỏ." } ],
+    syn: ["defect", "fault", "weakness"],
+    note: "Tính từ: <b>flawed</b> (có sai sót), <b>flawless</b> (hoàn hảo)." },
+
+  { w: "sane", pos: "adj", ipa: "/seɪn/", vi: "tỉnh táo, minh mẫn, có lý trí",
+    def: "having a healthy mind; sensible and reasonable",
+    usage: ["<b>keep sb sane</b> – giúp ai giữ tinh thần tỉnh táo", "<b>no sane person would...</b> – không người tỉnh táo nào lại...", "<b>perfectly sane</b> – hoàn toàn bình thường"],
+    ex: [ { en: "No sane person would spend a lifetime on a meaningless text.", vi: "Không người tỉnh táo nào lại dành cả đời cho một văn bản vô nghĩa." },
+          { en: "Regular exercise helps me stay sane during exam season.", vi: "Tập thể dục đều đặn giúp tôi giữ đầu óc tỉnh táo trong mùa thi." } ],
+    syn: ["rational", "sensible", "of sound mind"],
+    note: "Trái nghĩa: <b>insane</b>. Danh từ: <b>sanity</b>." }
+];
+const MAP = {};
+W.forEach((x, i) => { x.i = i; MAP[x.w] = x; });
+// Nhóm từ gần nghĩa / cùng gốc: không dùng làm phương án nhiễu cho nhau ở bài Chọn nghĩa
+const FAM = { weird: 'strange', bizarre: 'strange', mystery: 'myst', mysterious: 'myst', controversial: 'contro', controversy: 'contro', possession: 'poss', possess: 'poss', uncover: 'find', clue: 'find' };
+W.forEach(x => { x.fam = FAM[x.w] || null; });
+
+const fillItems = [
+  { s: "The ______ was written by hand on animal skin about 600 years ago.", a: "manuscript", o: ["manuscript", "microscope", "hypothesis", "hoax"], vi: "Bản thảo được viết tay trên da động vật khoảng 600 năm trước." },
+  { s: "Building a new airport near the national park is a highly ______ decision.", a: "controversial", o: ["controversial", "decipherable", "sane", "secondhand"], vi: "Xây sân bay mới gần vườn quốc gia là một quyết định gây tranh cãi gay gắt." },
+  { s: "Very few people ______ the skills needed to read ancient languages.", a: "possess", o: ["possess", "conceal", "derive", "suspect"], vi: "Rất ít người có những kỹ năng cần thiết để đọc các ngôn ngữ cổ." },
+  { s: "Despite failing twice, she was ______ to pass the exam.", a: "determined", o: ["determined", "genuine", "distinct", "weird"], vi: "Dù đã trượt hai lần, cô ấy vẫn quyết tâm thi đỗ." },
+  { s: "Under the ______, the tiny insect looked like a monster.", a: "microscope", o: ["microscope", "manuscript", "monk", "cell"], vi: "Dưới kính hiển vi, con côn trùng nhỏ xíu trông như một con quái vật." },
+  { s: "Parents should ______ young children to the swimming pool.", a: "accompany", o: ["accompany", "assemble", "conceal", "uncover"], vi: "Cha mẹ nên đi cùng con nhỏ đến bể bơi." },
+  { s: "Scientists proposed a ______ to explain the strange results.", a: "hypothesis", o: ["hypothesis", "hoax", "flaw", "cell"], vi: "Các nhà khoa học đề xuất một giả thuyết để giải thích những kết quả lạ." },
+  { s: "The detective found an important ______ under the sofa.", a: "clue", o: ["clue", "flaw", "monk", "sensation"], vi: "Thám tử tìm thấy một manh mối quan trọng dưới ghế sofa." },
+  { s: "Experts confirmed that the painting is ______, not a copy.", a: "genuine", o: ["genuine", "bizarre", "esoteric", "secondhand"], vi: "Các chuyên gia xác nhận bức tranh là thật, không phải bản sao." },
+  { s: "The photo of the 'ghost' later turned out to be a ______.", a: "hoax", o: ["hoax", "hypothesis", "possession", "cell"], vi: "Bức ảnh 'con ma' về sau hóa ra là một trò lừa bịp." },
+  { s: "Engineers need to ______ a better way to store solar energy.", a: "devise", o: ["devise", "derive", "possess", "suspect"], vi: "Các kỹ sư cần nghĩ ra cách tốt hơn để lưu trữ năng lượng mặt trời." },
+  { s: "There is a major ______ in your argument: you have no evidence.", a: "flaw", o: ["flaw", "clue", "cell", "monk"], vi: "Lập luận của bạn có một sai sót lớn: bạn không có bằng chứng." }
+];
+
+const matchItems = [
+  { w: "esoteric", d: "Understood only by a small group of people with special knowledge" },
+  { w: "amateur", d: "A person who does an activity for pleasure, not as a job" },
+  { w: "monk", d: "A man who lives in a religious community, usually in a monastery" },
+  { w: "sensation", d: "Great public excitement or interest; or a physical feeling" },
+  { w: "interpretation", d: "An explanation of what something means" },
+  { w: "underlying", d: "Real and basic, but not obvious" },
+  { w: "conceal", d: "To hide something or keep it secret" },
+  { w: "uncover", d: "To discover something that was hidden or secret" },
+  { w: "derive", d: "To get something from, or come from, a particular source" },
+  { w: "sane", d: "Having a healthy, normal mind; sensible" }
+];
+
+const compSets = [
+  [ // Set 1
+    { w: "manuscript", s: "The library keeps a 15th-century ______ that nobody can read.", vi: "Thư viện lưu giữ một bản thảo thế kỷ 15 mà không ai đọc được." },
+    { w: "controversial", s: "Genetic engineering is a ______ topic that divides public opinion.", vi: "Kỹ thuật di truyền là một chủ đề gây tranh cãi, chia rẽ dư luận." },
+    { w: "controversy", s: "The decision to close the hospital caused great ______ in the town.", vi: "Quyết định đóng cửa bệnh viện đã gây ra tranh cãi lớn trong thị trấn." },
+    { w: "possession", s: "The rare book is now in the ______ of a private collector.", vi: "Cuốn sách hiếm hiện thuộc quyền sở hữu của một nhà sưu tập tư nhân." },
+    { w: "possess", s: "Dolphins ______ remarkable intelligence and memory.", vi: "Cá heo sở hữu trí thông minh và trí nhớ đáng kinh ngạc." },
+    { w: "esoteric", s: "Only a handful of specialists understand this ______ branch of mathematics.", vi: "Chỉ một số ít chuyên gia hiểu được nhánh toán học thâm sâu này." },
+    { w: "amateur", s: "He is only an ______, but his photographs have won several awards.", vi: "Anh ấy chỉ là người nghiệp dư, nhưng ảnh của anh đã giành được nhiều giải thưởng." },
+    { w: "determined", s: "The team was ______ to solve the puzzle, no matter how long it took.", vi: "Cả nhóm quyết tâm giải câu đố, dù mất bao lâu đi nữa." },
+    { w: "mystery", s: "How the ancient stones were moved remains a ______.", vi: "Việc những tảng đá cổ được di chuyển như thế nào vẫn còn là một bí ẩn." },
+    { w: "mysterious", s: "A ______ stranger left a letter on the doorstep and disappeared.", vi: "Một người lạ bí ẩn để lại lá thư trước cửa rồi biến mất." }
+  ],
+  [ // Set 2
+    { w: "secondhand", s: "The report was based on ______ information, not on what the journalist saw herself.", vi: "Bài báo dựa trên thông tin gián tiếp, không phải điều nhà báo tận mắt chứng kiến." },
+    { w: "weird", s: "I had a really ______ dream last night about talking cats.", vi: "Đêm qua tôi mơ một giấc mơ thật kỳ lạ về những con mèo biết nói." },
+    { w: "accompany", s: "Will you ______ me to the doctor's tomorrow?", vi: "Ngày mai bạn đi cùng tôi đến chỗ bác sĩ nhé?" },
+    { w: "microscope", s: "The students examined the onion skin under a ______.", vi: "Học sinh quan sát lớp vỏ hành dưới kính hiển vi." },
+    { w: "mediaeval", s: "The castle was built in ______ times to protect the town.", vi: "Lâu đài được xây dựng từ thời Trung Cổ để bảo vệ thị trấn." },
+    { w: "monk", s: "The ______ spent most of his day praying and copying books.", vi: "Vị tu sĩ dành phần lớn thời gian trong ngày để cầu nguyện và chép sách." },
+    { w: "cell", s: "Every living ______ contains DNA.", vi: "Mọi tế bào sống đều chứa DNA." },
+    { w: "sensation", s: "The young singer became an overnight ______ after her video went viral.", vi: "Cô ca sĩ trẻ nổi tiếng chỉ sau một đêm khi video của cô lan truyền khắp mạng." },
+    { w: "interpretation", s: "Experts disagree about the correct ______ of the ancient symbols.", vi: "Các chuyên gia bất đồng về cách hiểu đúng các ký hiệu cổ." },
+    { w: "assemble", s: "It took us three hours to ______ the new bookshelf.", vi: "Chúng tôi mất ba tiếng để lắp ráp chiếc giá sách mới." }
+  ],
+  [ // Set 3
+    { w: "underlying", s: "Stress is often the ______ cause of headaches.", vi: "Căng thẳng thường là nguyên nhân sâu xa của chứng đau đầu." },
+    { w: "precise", s: "Can you give me the ______ location of the accident?", vi: "Bạn có thể cho tôi vị trí chính xác của vụ tai nạn không?" },
+    { w: "distinct", s: "The study identified three ______ groups of learners.", vi: "Nghiên cứu xác định ba nhóm người học riêng biệt." },
+    { w: "conceal", s: "The thief wore a mask to ______ his face.", vi: "Tên trộm đeo mặt nạ để che giấu khuôn mặt." },
+    { w: "devise", s: "The teacher had to ______ a new way to keep students interested.", vi: "Giáo viên phải nghĩ ra một cách mới để giữ hứng thú cho học sinh." },
+    { w: "hypothesis", s: "The experiment was designed to test the ______ that sleep improves memory.", vi: "Thí nghiệm được thiết kế để kiểm chứng giả thuyết rằng giấc ngủ cải thiện trí nhớ." },
+    { w: "suspect", s: "I ______ that prices will go up again next year.", vi: "Tôi ngờ rằng giá cả sẽ lại tăng vào năm sau." },
+    { w: "uncover", s: "Archaeologists hope to ______ more of the ancient city this summer.", vi: "Các nhà khảo cổ hy vọng sẽ khai quật thêm nhiều phần của thành phố cổ vào mùa hè này." },
+    { w: "clue", s: "The footprints in the snow were the only ______ the police had.", vi: "Những dấu chân trên tuyết là manh mối duy nhất cảnh sát có." },
+    { w: "genuine", s: "Is this a ______ Rolex or a cheap copy?", vi: "Đây là đồng hồ Rolex thật hay hàng nhái rẻ tiền?" }
+  ],
+  [ // Set 4 – The Voynich manuscript
+    { w: "manuscript", s: "The Voynich ______ was named after Wilfrid Voynich, the book dealer who bought it in 1912.", vi: "Bản thảo Voynich được đặt theo tên Wilfrid Voynich, người buôn sách đã mua nó năm 1912." },
+    { w: "bizarre", s: "Its pages are filled with ______ drawings of plants that do not exist.", vi: "Các trang của nó đầy những hình vẽ kỳ quái về những loài cây không có thật." },
+    { w: "consistent", s: "The words follow ______ patterns, just like a real language.", vi: "Các từ tuân theo những quy luật nhất quán, giống hệt một ngôn ngữ thật." },
+    { w: "hoax", s: "Some critics argue that the whole book is a clever ______.", vi: "Một số nhà phê bình cho rằng toàn bộ cuốn sách là một trò lừa bịp tinh vi." },
+    { w: "decipherable", s: "If the text were ______, it might reveal secrets of mediaeval science.", vi: "Nếu văn bản giải mã được, nó có thể tiết lộ những bí mật của khoa học thời Trung Cổ." },
+    { w: "derive", s: "Some scholars believe its strange words ______ from an ancient language.", vi: "Một số học giả tin rằng những từ kỳ lạ của nó bắt nguồn từ một ngôn ngữ cổ." },
+    { w: "intellectual", s: "For codebreakers, the book offers a great ______ challenge.", vi: "Với những người giải mã, cuốn sách là một thử thách trí tuệ lớn." },
+    { w: "flaw", s: "Every proposed solution so far has had at least one serious ______.", vi: "Mọi lời giải được đưa ra cho đến nay đều có ít nhất một sai sót nghiêm trọng." },
+    { w: "sane", s: "One researcher joked that the book could drive any ______ person mad.", vi: "Một nhà nghiên cứu đùa rằng cuốn sách có thể khiến bất kỳ người tỉnh táo nào phát điên." },
+    { w: "controversy", s: "Its true origin remains a subject of heated ______.", vi: "Nguồn gốc thật sự của nó vẫn là chủ đề tranh cãi gay gắt." }
+  ]
+];
+
+// ======================== HELPERS ========================
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  return arr;
+}
+let audioCtx = null;
+function playSound(ok) {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.type = ok ? 'sine' : 'triangle';
+    osc.frequency.value = ok ? 880 : 300;
+    const now = audioCtx.currentTime;
+    gain.gain.setValueAtTime(ok ? 0.18 : 0.14, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+    osc.start(now); osc.stop(now + 0.36);
+  } catch (e) {}
+}
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB'; u.rate = 0.9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+function miniInfo(x) {
+  return `<b>${x.w}</b> <span class="pos">${x.pos}</span> ${x.ipa} · ${x.vi} · <i>≈ ${x.syn.join(', ')}</i>`;
+}
+function head(title, desc, scoreText, withCheck) {
+  return `<div class="pane-head"><div><div class="pane-title">${title}</div><div class="pane-desc">${desc}</div></div>
+    <div class="actions"><span class="score" data-score>${scoreText}</span>
+    ${withCheck ? '<button class="btn primary" data-check><i class="fas fa-check"></i> Kiểm tra</button>' : ''}
+    <button class="btn" data-reset><i class="fas fa-redo"></i> Làm lại</button></div></div>`;
+}
+
+// ======================== LEARN ========================
+function buildLearn() {
+  return `<div class="pane-head"><div><div class="pane-title">Học từ vựng</div>
+      <div class="pane-desc">Nghĩa, IPA, cách dùng và ví dụ cho ${W.length} từ. Bấm biểu tượng loa để nghe phát âm.</div></div>
+      <input class="search" id="vocabSearch" placeholder="🔍 Tìm từ hoặc nghĩa tiếng Việt..."></div>
+    <div class="vocab-grid">${W.map(x => `
+      <div class="card" data-search="${(x.w + ' ' + x.vi).toLowerCase()}">
+        <div class="vc-head"><span class="vc-num">${String(x.i + 1).padStart(2, '0')}</span><span class="vc-word">${x.w}</span><span class="pos">${x.pos}</span>
+          <span class="vc-ipa">${x.ipa}</span><button class="say" data-say="w${x.i}" title="Nghe phát âm"><i class="fas fa-volume-up"></i></button></div>
+        <div class="vc-vi">${x.vi}</div>
+        <div class="vc-def">${x.def}</div>
+        <div class="vc-label">Cách dùng</div>
+        <ul class="vc-usage">${x.usage.map(u => `<li>${u}</li>`).join('')}</ul>
+        <div class="vc-label">Ví dụ</div>
+        ${x.ex.map((e, j) => `<div class="vc-ex">${e.en}<button class="say small" data-say="e${x.i}-${j}" title="Nghe câu"><i class="fas fa-volume-up"></i></button><div class="vc-ex-vi">${e.vi}</div></div>`).join('')}
+        <div class="vc-syn">Đồng nghĩa: ${x.syn.map(s => `<span>${s}</span>`).join('')}</div>
+        ${x.note ? `<div class="vc-note">💡 ${x.note}</div>` : ''}
+      </div>`).join('')}</div>`;
+}
+function initLearn(pane) {
+  const input = pane.querySelector('#vocabSearch');
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    pane.querySelectorAll('.card').forEach(c => { c.style.display = c.dataset.search.includes(q) ? '' : 'none'; });
+  });
+}
+
+// ======================== MCQ (shared) ========================
+const KEYS = ['A', 'B', 'C', 'D'];
+function optsHtml(list) {
+  return `<div class="opts">${list.map((o, i) => `<button class="opt" data-o="${o.v}"><span class="key">${KEYS[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
+}
+function initMcq(pane, total, feedback) {
+  let score = 0, done = 0;
+  const scoreEl = pane.querySelector('[data-score]');
+  pane.querySelectorAll('.q').forEach(q => {
+    const btns = q.querySelectorAll('.opt');
+    btns.forEach(btn => btn.addEventListener('click', () => {
+      if (q.classList.contains('done')) return;
+      q.classList.add('done');
+      const ok = btn.dataset.o === q.dataset.ans;
+      btn.classList.add(ok ? 'right' : 'wrong');
+      if (!ok) btns.forEach(b => { if (b.dataset.o === q.dataset.ans) b.classList.add('right'); });
+      done++; if (ok) score++;
+      scoreEl.textContent = `Đúng ${score}/${total}` + (done === total ? ' 🎉' : '');
+      playSound(ok);
+      const fb = document.createElement('div');
+      fb.className = 'fb ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = feedback(q, ok);
+      q.appendChild(fb);
+    }));
+  });
+}
+
+// 1) Definitions
+function buildMcqDef() {
+  const order = shuffle(W.map(x => x.i));
+  return head('Chọn nghĩa đúng', 'Chọn định nghĩa tiếng Anh đúng cho mỗi từ. Mỗi câu chỉ được chọn một lần.', `Đúng 0/${W.length}`) +
+    `<div class="q-list">` + order.map((wi, n) => {
+      const x = W[wi];
+      const others = shuffle(W.filter(y => y.i !== wi && !(x.fam && y.fam === x.fam))).slice(0, 3).map(y => y.i);
+      const opts = shuffle([wi, ...others]).map(o => ({ v: o, t: W[o].def }));
+      return `<div class="q" data-ans="${wi}"><div class="q-text"><span class="q-num">${n + 1}.</span>${x.w} <span class="pos">${x.pos}</span></div>${optsHtml(opts)}</div>`;
+    }).join('') + `</div>`;
+}
+function fbDef(q, ok) {
+  const x = W[+q.dataset.ans];
+  return (ok ? '✅ Chính xác! ' : '❌ Chưa đúng. ') + miniInfo(x) + `<br>📝 ${x.ex[0].en} <i>(${x.ex[0].vi})</i>`;
+}
+
+// 2) Choose the word
+function buildMcqFill() {
+  return head('Chọn từ phù hợp', 'Chọn từ đúng để hoàn thành câu. Tất cả đáp án đều giữ nguyên dạng gốc, không cần chia.', `Đúng 0/${fillItems.length}`) +
+    `<div class="q-list">` + fillItems.map((it, k) => `<div class="q" data-ans="${it.a}" data-k="${k}">
+        <div class="q-text"><span class="q-num">${k + 1}.</span>${it.s.replace('______', '<span class="gap">&nbsp;</span>')}</div>
+        ${optsHtml(shuffle([...it.o]).map(o => ({ v: o, t: o })))}</div>`).join('') + `</div>`;
+}
+function fbFill(q, ok) {
+  const it = fillItems[+q.dataset.k];
+  const g = q.querySelector('.gap');
+  g.textContent = it.a; g.classList.add('filled');
+  return (ok ? '✅ Chính xác! ' : `❌ Đáp án đúng: <b>${it.a}</b>. `) + `${it.vi}<br>${miniInfo(MAP[it.a])}`;
+}
+
+// ======================== FILL-IN (shared) ========================
+const SLOT = '<button class="slot empty" type="button">…</button>';
+function bankHtml(words) {
+  return `<div class="bank"><div class="bank-label"><i class="fas fa-hand-pointer"></i> Từ cho sẵn — kéo thả vào ô trống</div><div class="chips">${words.map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join('')}</div></div>`;
+}
+function initFill(pane, explain) {
+  const items = [...pane.querySelectorAll('.item')];
+  const slots = items.map(it => it.querySelector('.slot'));
+  const chips = [...pane.querySelectorAll('.chip')];
+  const bank = pane.querySelector('.bank');
+  const scoreEl = pane.querySelector('[data-score]');
+  const checkBtn = pane.querySelector('[data-check]');
+  const total = items.length;
+  let checked = false, drag = null;
+
+  const chipOf = w => chips.find(c => c.dataset.w === w);
+  function progress() { scoreEl.textContent = `Đã điền ${slots.filter(s => s.dataset.w).length}/${total}`; }
+  function setSlot(s, w) {
+    if (w) { s.dataset.w = w; s.textContent = w; s.classList.remove('empty'); }
+    else { delete s.dataset.w; s.textContent = '…'; s.classList.add('empty'); }
+  }
+  function clear(s) {
+    const w = s.dataset.w; if (!w) return;
+    chipOf(w).classList.remove('used'); setSlot(s, null); progress();
+  }
+  function put(slot, w, from) {
+    if (slot === from) return;
+    const prev = slot.dataset.w;
+    if (from) setSlot(from, prev || null);          // kéo từ ô này sang ô khác → đổi chỗ
+    else { chipOf(w).classList.add('used'); if (prev) chipOf(prev).classList.remove('used'); }
+    setSlot(slot, w);
+    slot.classList.add('pop'); setTimeout(() => slot.classList.remove('pop'), 250);
+    progress();
+  }
+
+  // ---------- Pointer drag (chuột + cảm ứng) ----------
+  function startDrag(e, word, from, src) {
+    if (checked || e.button > 0) return;
+    e.preventDefault();
+    drag = { word, from, src, id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, moved: false, ghost: null, over: null, armUp: false, raf: 0 };
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onCancel);
+    window.addEventListener('touchmove', stopScroll, { passive: false });
+  }
+  function stopScroll(e) { if (drag) e.preventDefault(); }
+  function slotAt(x, y) {
+    if (checked) return null;
+    const el = document.elementFromPoint(x, y);
+    const slot = el && el.closest('.slot');
+    if (slot && pane.contains(slot)) return slot;
+    // dung sai: chấp nhận thả gần ô trống (trong 14px)
+    const pad = 14;
+    for (const s of slots) {
+      const r = s.getBoundingClientRect();
+      if (x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad) return s;
+    }
+    return null;
+  }
+  function hitTest() {
+    const tgt = slotAt(drag.x, drag.y);
+    if (drag.over !== tgt) {
+      if (drag.over) drag.over.classList.remove('over');
+      drag.over = tgt;
+      if (tgt) tgt.classList.add('over');
+    }
+  }
+  function loop(ts) {
+    if (!drag || !drag.moved) return;
+    const bankBottom = bank.getBoundingClientRect().bottom;
+    if (drag.y > bankBottom + 80) drag.armUp = true;
+    const edge = 50;
+    let dir = 0;
+    if (drag.y > window.innerHeight - edge) dir = 1;
+    else if (drag.armUp && drag.y > bankBottom - 6 && drag.y < bankBottom + edge) dir = -1;
+    if (dir) {
+      if (!drag.edgeSince) drag.edgeSince = ts;
+      // Đang trỏ vào ô trống → giữ yên 0,5 giây mới cuộn (để thả được vào ô sát mép)
+      const wait = drag.over ? 500 : 0;
+      if (ts - drag.edgeSince >= wait) {
+        const depth = dir > 0 ? drag.y - (window.innerHeight - edge) : bankBottom + edge - drag.y;
+        window.scrollBy(0, dir * Math.min(16, Math.ceil(depth / 3) + 3));
+        hitTest();
+      }
+    } else drag.edgeSince = 0;
+    drag.raf = requestAnimationFrame(loop);
+  }
+  function onMove(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    e.preventDefault();
+    drag.x = e.clientX; drag.y = e.clientY;
+    if (!drag.moved) {
+      if (Math.hypot(drag.x - drag.x0, drag.y - drag.y0) < 6) return;
+      drag.moved = true;
+      drag.ghost = document.createElement('div');
+      drag.ghost.className = 'ghost';
+      drag.ghost.textContent = drag.word;
+      document.body.appendChild(drag.ghost);
+      drag.src.classList.add('dragging');
+      document.body.classList.add('is-dragging');
+      drag.raf = requestAnimationFrame(loop);
+    }
+    drag.ghost.style.transform = `translate(${drag.x}px, ${drag.y}px) translate(-50%, -130%)`;
+    hitTest();
+  }
+  function end() {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onCancel);
+    window.removeEventListener('touchmove', stopScroll);
+    if (drag) {
+      cancelAnimationFrame(drag.raf);
+      if (drag.ghost) drag.ghost.remove();
+      if (drag.over) drag.over.classList.remove('over');
+      drag.src.classList.remove('dragging');
+    }
+    document.body.classList.remove('is-dragging');
+    drag = null;
+  }
+  function onUp(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.moved) { drag.x = e.clientX; drag.y = e.clientY; hitTest(); }
+    const { word, from, moved, over } = drag;
+    if (!moved) { if (from) clear(from); }            // chạm vào ô đã điền → trả từ về hộp
+    else if (over) put(over, word, from);
+    else if (from) clear(from);                       // kéo từ đã điền ra ngoài → trả về hộp
+    end();
+  }
+  function onCancel() { end(); }
+
+  const blockTouch = el => el.addEventListener('touchstart', e => {
+    if (!checked && !el.classList.contains('used') && (el.classList.contains('chip') || el.dataset.w)) e.preventDefault();
+  }, { passive: false });
+  chips.forEach(blockTouch); slots.forEach(blockTouch);
+  chips.forEach(c => c.addEventListener('pointerdown', e => {
+    if (c.classList.contains('used')) return;
+    startDrag(e, c.dataset.w, null, c);
+  }));
+  slots.forEach(s => s.addEventListener('pointerdown', e => {
+    if (!s.dataset.w) return;
+    startDrag(e, s.dataset.w, s, s);
+  }));
+
+  checkBtn.addEventListener('click', () => {
+    if (checked) return;
+    checked = true;
+    pane.classList.add('checked');
+    let sc = 0;
+    items.forEach((it, i) => {
+      const s = slots[i];
+      if (s.dataset.w === it.dataset.exp) { sc++; s.classList.add('right'); }
+      else {
+        s.classList.add('wrong');
+        if (!s.dataset.w) { s.textContent = '(trống)'; s.classList.remove('empty'); }
+        s.insertAdjacentHTML('afterend', `<span class="fix">→ ${it.dataset.exp}</span>`);
+      }
+      const d = document.createElement('div');
+      d.className = 'expl'; d.innerHTML = explain(it);
+      it.appendChild(d);
+    });
+    scoreEl.textContent = `Đúng ${sc}/${total}`;
+    checkBtn.disabled = true;
+    playSound(sc >= total * 0.7);
+    const r = pane.querySelector('.result');
+    r.style.display = 'block';
+    r.className = 'result ' + (sc >= total * 0.7 ? 'good' : 'mid');
+    r.innerHTML = sc === total ? '🎉 Xuất sắc! Bạn làm đúng tất cả.'
+      : sc >= total * 0.7 ? `👍 Tốt lắm: ${sc}/${total}. Xem lại các câu sai ở trên rồi bấm “Làm lại” để luyện thêm.`
+      : `💪 Bạn đúng ${sc}/${total}. Đọc phần giải thích dưới mỗi câu, rồi bấm “Làm lại” để thử lần nữa.`;
+  });
+}
+const FILL_DESC = '<b>Kéo</b> từ trong hộp “Từ cho sẵn” và <b>thả</b> vào ô trống — hộp từ luôn hiện phía trên khi bạn cuộn xuống. Kéo từ đã điền sang ô khác để đổi chỗ; kéo ra ngoài hoặc chạm vào nó để trả lại. Điền nguyên dạng, không cần chia. Xong thì bấm <b>Kiểm tra</b>.';
+
+// 3) Matching
+function buildMatching() {
+  const rows = shuffle([...matchItems]);
+  return head('Nối từ với nghĩa', FILL_DESC, `Đã điền 0/${rows.length}`, true) +
+    bankHtml(shuffle(rows.map(r => r.w))) +
+    `<div class="items">` + rows.map((r, n) => `<div class="item" data-exp="${r.w}">
+        <div class="item-line"><span class="item-num">${n + 1}</span><div class="item-body">${SLOT} <span class="def">= ${r.d}</span></div></div></div>`).join('') +
+    `</div><div class="result"></div>`;
+}
+
+// 4) Completion sets
+function buildComp(si) {
+  const set = compSets[si];
+  const order = shuffle(set.map((_, k) => k));
+  return head(`Điền từ – Bộ ${si + 1}`, FILL_DESC, `Đã điền 0/${set.length}`, true) +
+    bankHtml(shuffle(set.map(it => it.w))) +
+    `<div class="items">` + order.map((k, n) => `<div class="item" data-exp="${set[k].w}" data-k="${k}">
+        <div class="item-line"><span class="item-num">${n + 1}</span><div class="item-body">${set[k].s.replace('______', SLOT)}</div></div></div>`).join('') +
+    `</div><div class="result"></div>`;
+}
+const explainComp = si => it => `${miniInfo(MAP[it.dataset.exp])}<br>🇻🇳 ${compSets[si][+it.dataset.k].vi}`;
+
+// ======================== RENDER & TABS ========================
+const builders = {
+  learn:    { html: buildLearn, init: initLearn },
+  mcqDef:   { html: buildMcqDef, init: p => initMcq(p, W.length, fbDef) },
+  mcqFill:  { html: buildMcqFill, init: p => initMcq(p, fillItems.length, fbFill) },
+  matching: { html: buildMatching, init: p => initFill(p, it => miniInfo(MAP[it.dataset.exp])) },
+  comp1:    { html: () => buildComp(0), init: p => initFill(p, explainComp(0)) },
+  comp2:    { html: () => buildComp(1), init: p => initFill(p, explainComp(1)) },
+  comp3:    { html: () => buildComp(2), init: p => initFill(p, explainComp(2)) },
+  comp4:    { html: () => buildComp(3), init: p => initFill(p, explainComp(3)) }
+};
+const main = document.getElementById('main');
+let currentTab = 'learn';
+function renderPane(id) {
+  const pane = document.getElementById(id + 'Pane');
+  pane.innerHTML = builders[id].html();
+  builders[id].init(pane);
+}
+function showPane(id) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === id + 'Pane'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+  currentTab = id;
+}
+function setStick() { document.documentElement.style.setProperty('--stick', (document.querySelector('.top').offsetHeight + 10) + 'px'); }
+
+main.innerHTML = Object.keys(builders).map(id => `<section id="${id}Pane" class="pane"></section>`).join('');
+Object.keys(builders).forEach(renderPane);
+showPane(currentTab);
+setStick();
+window.addEventListener('resize', setStick);
+
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  showPane(t.dataset.tab);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}));
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-reset]')) { renderPane(currentTab); return; }
+  const say = e.target.closest('.say');
+  if (say) {
+    const k = say.dataset.say;
+    if (k[0] === 'w') speak(W[+k.slice(1)].w);
+    else { const [i, j] = k.slice(1).split('-').map(Number); speak(W[i].ex[j].en); }
+  }
+});
+</script>
+</body>
+</html>
